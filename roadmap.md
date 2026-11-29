@@ -1,3 +1,5 @@
 - [x] Adicionar opcionais ao cadastro Admin → Produtos.
 - [x] Exibir escolhas e preços no carrinho do site, sem alterar o PDV.
 - [x] Testar cadastro e escolha de opcionais.
+- [x] Padronizar imagens do cardápio e Top da Semana à esquerda, no tamanho de Monte Seu Pastel.
+- [x] Verificar os cards no celular e no computador.

@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { getRequiredCheeseOptions } from '@/lib/cheeseSelection';
 import type { MenuItem } from '@/data/menu';
 import ProductOptionsModal from './ProductOptionsModal';
+import MenuProductImage from './MenuProductImage';
 import { buildOptionCartItem } from '@/lib/productOptions';
 
 const formatPrice = (price: number) =>
@@ -113,7 +114,7 @@ const TopDaSemana = () => {
 
       {/* Carousel */}
       <div
-        className="relative max-w-[280px] mx-auto px-4"
+        className="relative max-w-lg mx-auto px-4"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -128,51 +129,34 @@ const TopDaSemana = () => {
               key={item.id}
               className="w-full flex-shrink-0 px-2"
             >
-              <div className="bg-white rounded-[20px] shadow-xl overflow-hidden border-2 border-[hsl(0,100%,38%)]">
-                {/* Image */}
-                <div className="relative w-full h-32 sm:h-40">
-                  {item.imageUrl ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[hsl(0,100%,38%)] to-[hsl(0,100%,25%)] flex items-center justify-center">
-                      <Flame className="h-12 w-12 text-white/30" />
-                    </div>
-                  )}
-                  {/* TOP tag */}
-                  <span className="absolute top-3 right-3 bg-[hsl(0,100%,38%)] text-white text-[11px] font-black px-3 py-1 rounded-full shadow-lg tracking-wider flex items-center gap-1">
-                    🔥 TOP
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="p-5 space-y-3">
-                  <h3 className="font-bold text-lg text-[hsl(0,0%,10%)] leading-tight line-clamp-1">
-                    {item.name}
-                  </h3>
-                  {item.description && (
-                    <p className="text-sm text-[hsl(0,0%,45%)] leading-relaxed line-clamp-2">
-                      {item.description}
-                    </p>
-                  )}
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-xl font-black text-[hsl(0,100%,38%)]">
+              <div className="bg-card rounded-xl shadow-xl overflow-hidden border-2 border-primary p-3">
+                <div className="flex items-start gap-3">
+                  <MenuProductImage src={item.imageUrl} alt={item.name} />
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-[11px] font-black px-2 py-0.5 rounded-full">
+                      🔥 TOP
+                    </span>
+                    <h3 className="font-bold text-base text-card-foreground leading-tight break-words">
+                      {item.name}
+                    </h3>
+                    {item.description && (
+                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                        {item.description}
+                      </p>
+                    )}
+                    <span className="block text-lg font-black text-primary">
                       {formatPrice(item.price)}
                     </span>
-                    <Button
-                      size="sm"
-                      className="rounded-full px-5 h-9 text-xs font-bold bg-[hsl(0,100%,38%)] hover:bg-[hsl(0,100%,30%)] text-white shadow-md"
-                      onClick={() => handleAdd(item)}
-                    >
-                      <ShoppingCart className="h-3.5 w-3.5 mr-1.5" />
-                      Pedir
-                    </Button>
                   </div>
                 </div>
+                <Button
+                  size="sm"
+                  className="rounded-full w-full mt-3 h-9 text-xs font-bold shadow-md"
+                  onClick={() => handleAdd(item)}
+                >
+                  <ShoppingCart className="h-3.5 w-3.5 mr-1.5" />
+                  Pedir
+                </Button>
               </div>
             </div>
           ))}

@@ -8,6 +8,7 @@ import { Plus, Star, ShoppingCart, Clock } from 'lucide-react';
 import FlavorModal from './FlavorModal';
 import AdicionaisModal from './AdicionaisModal';
 import AnimatedCard from './AnimatedCard';
+import ProductImage from './MenuProductImage';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
@@ -132,13 +133,7 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
               <div className="bg-card rounded-[14px] shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden border-2 border-border/50 hover:border-primary">
                 <div className="flex items-center gap-3 p-3">
                   {/* Product image */}
-                  {item.imageUrl && (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0"
-                    />
-                  )}
+                  <ProductImage src={item.imageUrl} alt={item.name} />
                   {/* Content */}
                   <div className="flex-1 min-w-0">
                     <h3
@@ -240,20 +235,20 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
   // Adicionais - grid
   if (category === 'adicionais') {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className="grid gap-3">
         {items.map((item, idx) => (
           <AnimatedCard key={item.id} index={idx}>
             <div
-              className={CARD_CLASS + " text-center flex flex-col items-center gap-2"}
+              className={CARD_CLASS + " flex items-center gap-3"}
             >
-              {item.imageUrl && (
-                <img src={item.imageUrl} alt={item.name} className="h-14 w-14 rounded-lg object-cover" />
-              )}
-              <span className="font-bold text-sm text-foreground">{item.name}</span>
-              <PriceTag {...getDiscountedPrice(item.price, item.category)} />
-              <Button size="sm" className="rounded-full w-full" onClick={() => handleAdd(item)}>
-                <Plus className="h-4 w-4 mr-1" /> Adicionar
-              </Button>
+              <ProductImage src={item.imageUrl} alt={item.name} />
+              <div className="min-w-0 flex-1 space-y-2">
+                <h3 className="font-bold text-sm text-foreground break-words">{item.name}</h3>
+                <PriceTag {...getDiscountedPrice(item.price, item.category)} />
+                <Button size="sm" className="rounded-full w-full" onClick={() => handleAdd(item)}>
+                  <Plus className="h-4 w-4 mr-1" /> Adicionar
+                </Button>
+              </div>
             </div>
           </AnimatedCard>
         ))}
@@ -268,9 +263,7 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
         <AnimatedCard key={item.id} index={idx}>
           <div className="bg-card rounded-[14px] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-border/50">
             <div className="flex items-center gap-3 p-3">
-              {item.imageUrl && (
-                <img src={item.imageUrl} alt={item.name} className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0" />
-              )}
+              <ProductImage src={item.imageUrl} alt={item.name} />
               <div className="flex-1 min-w-0">
                 <h3 className="font-bold text-sm text-foreground leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
                   {item.name}
@@ -300,25 +293,18 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
   );
 };
 
-const ProductImage = ({ src, alt, small }: { src?: string; alt: string; small?: boolean }) => {
-  if (!src) return null;
-  return (
-    <img src={src} alt={alt} className={small ? "h-16 w-16 rounded-lg object-cover shrink-0" : "h-32 w-32 rounded-lg object-cover shrink-0"} />
-  );
-};
-
 type GetDiscountedPrice = (price: number, category?: string) => { original: number; discounted: number; hasDiscount: boolean };
 
 const ItemCard = ({ item, onAdd, getDiscountedPrice }: { item: MenuItem; onAdd: (item: MenuItem) => void; getDiscountedPrice: GetDiscountedPrice }) => (
   <div className={CARD_CLASS + " flex items-center justify-between py-2 px-3"}>
     <div className="flex items-center gap-2 flex-1 min-w-0">
-      <ProductImage src={item.imageUrl} alt={item.name} small />
+      <ProductImage src={item.imageUrl} alt={item.name} />
       <div className="min-w-0">
         <h3 className="font-bold text-xs text-foreground">{item.name}</h3>
         {item.description && <p className="text-[10px] text-muted-foreground">{item.description}</p>}
       </div>
     </div>
-    <div className="flex items-center gap-2 shrink-0">
+    <div className="flex flex-col items-end gap-2 shrink-0">
       <PriceTagSmall {...getDiscountedPrice(item.price, item.category)} />
       <Button size="icon" className="rounded-full h-7 w-7" onClick={() => onAdd(item)}>
         <Plus className="h-3 w-3" />
@@ -375,8 +361,8 @@ const EspecialCard = ({
       <div className="bg-card rounded-xl p-5 shadow-sm border-2 border-border hover:border-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer">
         <div className="flex items-start gap-3">
           <ProductImage src={item.imageUrl} alt={item.name} />
-          <div className="flex-1">
-            <div className="flex items-center justify-between">
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Star className="h-4 w-4 text-accent fill-accent" />
                 <h3 className="font-bold text-foreground">{item.name}</h3>
@@ -450,8 +436,8 @@ const DoceCard = ({
     <div className="bg-card rounded-xl p-5 shadow-sm border-2 border-border hover:border-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer">
       <div className="flex items-start gap-3">
         <ProductImage src={item.imageUrl} alt={item.name} />
-        <div className="flex-1">
-          <div className="flex items-center justify-between">
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-foreground">🍫 {item.name}</h3>
             <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
           </div>
@@ -497,17 +483,19 @@ const BatataCard = ({
 
   return (
     <div className="bg-card rounded-xl shadow-sm border-2 border-border hover:border-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer overflow-hidden">
-      {item.imageUrl && (
-        <img src={item.imageUrl} alt={item.name} className="w-full h-40 object-cover" />
-      )}
       <div className="p-5">
-        <div className="flex items-center justify-between mb-1">
-          <h3 className="font-bold text-lg text-foreground">🍟 {item.name}</h3>
-          <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
+        <div className="flex items-start gap-3">
+          <ProductImage src={item.imageUrl} alt={item.name} />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 className="font-bold text-lg text-foreground">🍟 {item.name}</h3>
+              <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
+            </div>
+            {item.description && (
+              <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
+            )}
+          </div>
         </div>
-        {item.description && (
-          <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
-        )}
 
         {needsCheese && (
           <div className="mt-3 p-3 bg-secondary rounded-lg">
@@ -540,7 +528,7 @@ const MenuSection = ({ category, searchTerm }: MenuSectionProps) => {
   return <>
     {configured.length > 0 && <div className="grid gap-3 mb-4">{configured.map(item => <div key={item.id} className="bg-card border border-border rounded-lg p-3">
       <div className="flex items-center gap-3">
-        {item.imageUrl && <img src={item.imageUrl} alt={item.name} className="w-20 h-20 rounded-lg object-cover shrink-0" />}
+        <ProductImage src={item.imageUrl} alt={item.name} />
         <div className="min-w-0 flex-1"><h3 className="font-bold break-words">{item.name}</h3>{item.description && <p className="text-xs text-muted-foreground mt-1">{item.description}</p>}<PriceTag {...getDiscountedPrice(item.price, item.category)} /></div>
       </div>
       <Button className="w-full mt-3 font-bold" onClick={() => setSelected(item)}><ShoppingCart className="h-4 w-4 mr-2" /> PEDIR AGORA</Button>
