@@ -296,9 +296,8 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
 type GetDiscountedPrice = (price: number, category?: string) => { original: number; discounted: number; hasDiscount: boolean };
 
 const ItemCard = ({ item, onAdd, getDiscountedPrice }: { item: MenuItem; onAdd: (item: MenuItem) => void; getDiscountedPrice: GetDiscountedPrice }) => (
-  <div className={CARD_CLASS + " flex items-center justify-between py-2 px-3"}>
+  <div className={CARD_CLASS + " flex items-center justify-between gap-3 py-2 px-3"}>
     <div className="flex items-center gap-2 flex-1 min-w-0">
-      <ProductImage src={item.imageUrl} alt={item.name} />
       <div className="min-w-0">
         <h3 className="font-bold text-xs text-foreground">{item.name}</h3>
         {item.description && <p className="text-[10px] text-muted-foreground">{item.description}</p>}
@@ -310,6 +309,7 @@ const ItemCard = ({ item, onAdd, getDiscountedPrice }: { item: MenuItem; onAdd: 
         <Plus className="h-3 w-3" />
       </Button>
     </div>
+    <ProductImage src={item.imageUrl} alt={item.name} />
   </div>
 );
 
