@@ -10,7 +10,6 @@ import { Label } from '@/components/ui/label';
 import { getRequiredCheeseOptions } from '@/lib/cheeseSelection';
 import type { MenuItem } from '@/data/menu';
 import ProductOptionsModal from './ProductOptionsModal';
-import MenuProductImage from './MenuProductImage';
 import { buildOptionCartItem } from '@/lib/productOptions';
 
 const formatPrice = (price: number) =>
@@ -114,7 +113,7 @@ const TopDaSemana = () => {
 
       {/* Carousel */}
       <div
-        className="relative max-w-lg mx-auto px-4"
+        className="relative max-w-[280px] mx-auto px-4"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -129,26 +128,33 @@ const TopDaSemana = () => {
               key={item.id}
               className="w-full flex-shrink-0 px-2"
             >
-              <div className="bg-card rounded-xl shadow-xl overflow-hidden border-2 border-primary p-3">
-                <div className="flex items-start gap-3">
-                  <MenuProductImage src={item.imageUrl} alt={item.name} />
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <span className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-[11px] font-black px-2 py-0.5 rounded-full">
+              <div className="bg-card rounded-xl shadow-xl overflow-hidden border-2 border-primary">
+                <div className="relative h-32 sm:h-40 w-full">
+                  {item.imageUrl ? (
+                    <img src={item.imageUrl} alt={item.name} loading="lazy" className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="h-full w-full bg-secondary flex items-center justify-center">
+                      <Flame className="h-12 w-12 text-primary" />
+                    </div>
+                  )}
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 bg-primary text-primary-foreground text-[11px] font-black px-2 py-0.5 rounded-full">
                       🔥 TOP
-                    </span>
-                    <h3 className="font-bold text-base text-card-foreground leading-tight break-words">
+                  </span>
+                </div>
+                <div className="p-4 text-center">
+                  <div className="min-w-0 space-y-2">
+                    <h3 className="font-bold text-lg text-card-foreground leading-tight break-words">
                       {item.name}
                     </h3>
                     {item.description && (
-                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                      <p className="text-sm text-muted-foreground leading-relaxed break-words">
                         {item.description}
                       </p>
                     )}
-                    <span className="block text-lg font-black text-primary">
+                    <span className="block text-xl font-bold text-primary">
                       {formatPrice(item.price)}
                     </span>
                   </div>
-                </div>
                 <Button
                   size="sm"
                   className="rounded-full w-full mt-3 h-9 text-xs font-bold shadow-md"
@@ -157,6 +163,7 @@ const TopDaSemana = () => {
                   <ShoppingCart className="h-3.5 w-3.5 mr-1.5" />
                   Pedir
                 </Button>
+                </div>
               </div>
             </div>
           ))}
