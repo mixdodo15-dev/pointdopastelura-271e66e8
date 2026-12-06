@@ -31,7 +31,7 @@ const formatPrice = (price: number) =>
 const PriceTag = ({ original, discounted, hasDiscount }: { original: number; discounted: number; hasDiscount: boolean }) => {
   if (!hasDiscount) return <span className="text-base font-extrabold text-primary">{formatPrice(original)}</span>;
   return (
-    <span className="flex items-center gap-1.5 flex-wrap">
+    <span className="flex items-center justify-center gap-1.5 flex-wrap">
       <span className="text-xs line-through text-muted-foreground">{formatPrice(original)}</span>
       <span className="text-base font-extrabold text-primary">{formatPrice(discounted)}</span>
       <span className="text-[10px] bg-accent text-accent-foreground px-1.5 py-0.5 rounded-full font-bold animate-pulse">🕐 HAPPY HOUR</span>
@@ -42,7 +42,7 @@ const PriceTag = ({ original, discounted, hasDiscount }: { original: number; dis
 const PriceTagSmall = ({ original, discounted, hasDiscount }: { original: number; discounted: number; hasDiscount: boolean }) => {
   if (!hasDiscount) return <span className="text-xs font-extrabold text-primary">{formatPrice(original)}</span>;
   return (
-    <span className="flex items-center gap-1 flex-wrap">
+    <span className="flex items-center justify-center gap-1 flex-wrap">
       <span className="text-[10px] line-through text-muted-foreground">{formatPrice(original)}</span>
       <span className="text-xs font-extrabold text-primary">{formatPrice(discounted)}</span>
     </span>
@@ -52,7 +52,7 @@ const PriceTagSmall = ({ original, discounted, hasDiscount }: { original: number
 const PriceTagLg = ({ original, discounted, hasDiscount }: { original: number; discounted: number; hasDiscount: boolean }) => {
   if (!hasDiscount) return <span className="text-lg font-extrabold text-primary">{formatPrice(original)}</span>;
   return (
-    <span className="flex items-center gap-1.5 flex-wrap">
+    <span className="flex items-center justify-center gap-1.5 flex-wrap">
       <span className="text-xs line-through text-muted-foreground">{formatPrice(original)}</span>
       <span className="text-lg font-extrabold text-primary">{formatPrice(discounted)}</span>
     </span>
@@ -135,7 +135,7 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
                   {/* Product image */}
                   <ProductImage src={item.imageUrl} alt={item.name} />
                   {/* Content */}
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 flex flex-col items-center text-center">
                     <h3
                       className="font-bold text-base sm:text-lg text-foreground leading-tight"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
@@ -242,7 +242,7 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
               className={CARD_CLASS + " flex items-center gap-3"}
             >
               <ProductImage src={item.imageUrl} alt={item.name} />
-              <div className="min-w-0 flex-1 space-y-2">
+              <div className="min-w-0 flex-1 flex flex-col items-center text-center gap-2">
                 <h3 className="font-bold text-sm text-foreground break-words">{item.name}</h3>
                 <PriceTag {...getDiscountedPrice(item.price, item.category)} />
                 <Button size="sm" className="rounded-full w-full" onClick={() => handleAdd(item)}>
@@ -264,7 +264,7 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
           <div className="bg-card rounded-[14px] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-border/50">
             <div className="flex items-center gap-3 p-3">
               <ProductImage src={item.imageUrl} alt={item.name} />
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 min-w-0 flex flex-col items-center text-center">
                 <h3 className="font-bold text-sm text-foreground leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
                   {item.name}
                 </h3>
@@ -296,19 +296,17 @@ const StandardMenuSection = ({ category, searchTerm }: MenuSectionProps) => {
 type GetDiscountedPrice = (price: number, category?: string) => { original: number; discounted: number; hasDiscount: boolean };
 
 const ItemCard = ({ item, onAdd, getDiscountedPrice }: { item: MenuItem; onAdd: (item: MenuItem) => void; getDiscountedPrice: GetDiscountedPrice }) => (
-  <div className={CARD_CLASS + " flex items-center justify-between gap-3 py-2 px-3"}>
-    <div className="flex items-center gap-2 flex-1 min-w-0">
-      <div className="min-w-0">
-        <h3 className="font-bold text-xs text-foreground">{item.name}</h3>
-        {item.description && <p className="text-[10px] text-muted-foreground">{item.description}</p>}
+  <div className={CARD_CLASS + " flex items-center gap-3 py-2 px-3"}>
+    <div className="flex-1 min-w-0 flex flex-col items-center text-center gap-0.5">
+      <h3 className="font-bold text-xs text-foreground">{item.name}</h3>
+      {item.description && <p className="text-[10px] text-muted-foreground">{item.description}</p>}
+      <div className="mt-0.5">
+        <PriceTagSmall {...getDiscountedPrice(item.price, item.category)} />
       </div>
     </div>
-    <div className="flex flex-col items-end gap-2 shrink-0">
-      <PriceTagSmall {...getDiscountedPrice(item.price, item.category)} />
-      <Button size="icon" className="rounded-full h-7 w-7" onClick={() => onAdd(item)}>
-        <Plus className="h-3 w-3" />
-      </Button>
-    </div>
+    <Button size="icon" className="rounded-full h-7 w-7 shrink-0" onClick={() => onAdd(item)}>
+      <Plus className="h-3 w-3" />
+    </Button>
     <ProductImage src={item.imageUrl} alt={item.name} />
   </div>
 );
@@ -359,19 +357,19 @@ const EspecialCard = ({
   return (
     <>
       <div className="bg-card rounded-xl p-5 shadow-sm border-2 border-border hover:border-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer">
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3">
           <ProductImage src={item.imageUrl} alt={item.name} />
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Star className="h-4 w-4 text-accent fill-accent" />
-                <h3 className="font-bold text-foreground">{item.name}</h3>
-              </div>
-              <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
+          <div className="flex-1 min-w-0 flex flex-col items-center text-center">
+            <div className="flex items-center justify-center gap-2">
+              <Star className="h-4 w-4 text-accent fill-accent" />
+              <h3 className="font-bold text-foreground">{item.name}</h3>
             </div>
             {item.description && (
               <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
             )}
+            <div className="mt-1">
+              <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
+            </div>
           </div>
         </div>
 
@@ -434,16 +432,16 @@ const DoceCard = ({
 
   return (
     <div className="bg-card rounded-xl p-5 shadow-sm border-2 border-border hover:border-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer">
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3">
         <ProductImage src={item.imageUrl} alt={item.name} />
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-bold text-foreground">🍫 {item.name}</h3>
-            <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
-          </div>
+        <div className="flex-1 min-w-0 flex flex-col items-center text-center">
+          <h3 className="font-bold text-foreground">🍫 {item.name}</h3>
           {item.description && (
             <p className="text-xs text-primary font-semibold mt-1">{item.description}</p>
           )}
+          <div className="mt-1">
+            <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
+          </div>
         </div>
       </div>
       <Button size="sm" className="rounded-full w-full mt-3" onClick={() => onAdd(item)}>
@@ -484,16 +482,16 @@ const BatataCard = ({
   return (
     <div className="bg-card rounded-xl shadow-sm border-2 border-border hover:border-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-200 cursor-pointer overflow-hidden">
       <div className="p-5">
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3">
           <ProductImage src={item.imageUrl} alt={item.name} />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <h3 className="font-bold text-lg text-foreground">🍟 {item.name}</h3>
-              <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
-            </div>
+          <div className="min-w-0 flex-1 flex flex-col items-center text-center">
+            <h3 className="font-bold text-lg text-foreground">🍟 {item.name}</h3>
             {item.description && (
               <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
             )}
+            <div className="mt-1">
+              <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />
+            </div>
           </div>
         </div>
 
@@ -529,7 +527,11 @@ const MenuSection = ({ category, searchTerm }: MenuSectionProps) => {
     {configured.length > 0 && <div className="grid gap-3 mb-4">{configured.map(item => <div key={item.id} className="bg-card border border-border rounded-lg p-3">
       <div className="flex items-center gap-3">
         <ProductImage src={item.imageUrl} alt={item.name} />
-        <div className="min-w-0 flex-1"><h3 className="font-bold break-words">{item.name}</h3>{item.description && <p className="text-xs text-muted-foreground mt-1">{item.description}</p>}<PriceTag {...getDiscountedPrice(item.price, item.category)} /></div>
+        <div className="min-w-0 flex-1 flex flex-col items-center text-center gap-1">
+          <h3 className="font-bold break-words">{item.name}</h3>
+          {item.description && <p className="text-xs text-muted-foreground">{item.description}</p>}
+          <PriceTag {...getDiscountedPrice(item.price, item.category)} />
+        </div>
       </div>
       <Button className="w-full mt-3 font-bold" onClick={() => setSelected(item)}><ShoppingCart className="h-4 w-4 mr-2" /> PEDIR AGORA</Button>
     </div>)}</div>}
