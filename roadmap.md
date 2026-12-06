@@ -3,3 +3,6 @@
 - [x] Testar cadastro e escolha de opcionais.
 - [x] Padronizar imagens do cardápio e Top da Semana à esquerda, no tamanho de Monte Seu Pastel.
 - [x] Verificar os cards no celular e no computador.
+- [x] Alinhar textos dos cards à esquerda, exceto Top da Semana.
+- [x] Aumentar letras das bebidas.
+- [x] Adicionar imagem ao Macarrão Na Chapa e verificar no celular e computador.
