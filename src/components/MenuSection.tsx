@@ -435,9 +435,9 @@ const DoceCard = ({
       <div className="flex items-center gap-3">
         <ProductImage src={item.imageUrl} alt={item.name} />
         <div className="flex-1 min-w-0 flex flex-col items-start text-left">
-          <h3 className="font-bold text-foreground">🍫 {item.name}</h3>
+          <h3 className="font-bold text-ink">🍫 {item.name}</h3>
           {item.description && (
-            <p className="text-xs text-primary font-semibold mt-1">{item.description}</p>
+            <p className="text-sm text-muted-foreground font-semibold mt-1">{item.description}</p>
           )}
           <div className="mt-1">
             <PriceTagLg {...getDiscountedPrice(item.price, item.category)} />

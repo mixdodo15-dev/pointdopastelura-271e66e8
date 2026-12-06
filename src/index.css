@@ -12,6 +12,7 @@
   :root {
     --background: 0 0% 90%;
     --foreground: 0 0% 13%;
+    --ink: 0 0% 0%;
 
     --card: 0 0% 100%;
     --card-foreground: 0 0% 13%;
@@ -62,6 +63,7 @@
   .dark {
     --background: 0 0% 6%;
     --foreground: 0 0% 100%;
+    --ink: 0 0% 100%;
 
     --whatsapp: 145 67% 49%;
     --whatsapp-foreground: 0 0% 100%;
