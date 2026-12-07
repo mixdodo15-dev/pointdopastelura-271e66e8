@@ -24,6 +24,7 @@ const Index = () => {
   const [activeCategory, setActiveCategory] = useState('');
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const isScrollingTo = useRef(false);
+  const categoryScrollFrame = useRef<number | null>(null);
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
   const [compactMenu, setCompactMenu] = useState(false);
 
@@ -61,17 +62,59 @@ const Index = () => {
   }, [categories, activeCategory]);
 
   const handleCategoryChange = (slug: string) => {
+    if (categoryScrollFrame.current !== null) {
+      cancelAnimationFrame(categoryScrollFrame.current);
+    }
+    const el = sectionRefs.current[slug];
+    if (!el) {
+      isScrollingTo.current = false;
+      return;
+    }
     isScrollingTo.current = true;
     setActiveCategory(slug);
-    const el = sectionRefs.current[slug];
-    if (el) {
-      const bar = document.querySelector('.sticky.top-0') as HTMLElement | null;
-      const offset = (bar?.offsetHeight ?? 60) + 12;
-      const top = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-      setTimeout(() => { isScrollingTo.current = false; }, 800);
-    }
+    const targetTop = () => {
+      const bar = document.querySelector<HTMLElement>('[data-menu-navigation]');
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.min(maxScroll, Math.max(0, el.getBoundingClientRect().top + window.scrollY - (bar?.offsetHeight ?? 60) - 12));
+    };
+    window.scrollTo({
+      top: targetTop(),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+
+    // Wait for smooth scrolling, the compact bar and section animations to settle.
+    const startedAt = performance.now();
+    let previousY = window.scrollY;
+    let stableFrames = 0;
+    const alignSection = () => {
+      const currentY = window.scrollY;
+      stableFrames = Math.abs(currentY - previousY) < 1 ? stableFrames + 1 : 0;
+      previousY = currentY;
+      const elapsed = performance.now() - startedAt;
+      if ((stableFrames >= 8 && elapsed > 500) || elapsed > 2500) {
+        const top = targetTop();
+        if (Math.abs(top - currentY) > 1) {
+          window.scrollTo({ top, behavior: 'instant' });
+          stableFrames = 0;
+        } else {
+          isScrollingTo.current = false;
+          categoryScrollFrame.current = null;
+          return;
+        }
+        if (elapsed > 2500) {
+          isScrollingTo.current = false;
+          categoryScrollFrame.current = null;
+          return;
+        }
+      }
+      categoryScrollFrame.current = requestAnimationFrame(alignSection);
+    };
+    categoryScrollFrame.current = requestAnimationFrame(alignSection);
   };
+
+  useEffect(() => () => {
+    if (categoryScrollFrame.current !== null) cancelAnimationFrame(categoryScrollFrame.current);
+  }, []);
 
   const handleSearch = () => {
     const term = searchInput.trim();
@@ -109,12 +152,14 @@ const Index = () => {
     const handleScroll = () => {
       setCompactMenu(window.scrollY > 100);
       if (isScrollingTo.current) return;
-      let current = categories[0]?.slug || '';
-      for (const cat of categories) {
+      const bar = document.querySelector<HTMLElement>('[data-menu-navigation]');
+      const sectionThreshold = (bar?.offsetHeight ?? 60) + 24;
+      let current = visibleCategories[0]?.slug || '';
+      for (const cat of visibleCategories) {
         const el = sectionRefs.current[cat.slug];
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 150) {
+          if (rect.top <= sectionThreshold) {
             current = cat.slug;
           }
         }
@@ -123,7 +168,7 @@ const Index = () => {
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [categories]);
+  }, [visibleCategories]);
 
   if (loading) {
     return (

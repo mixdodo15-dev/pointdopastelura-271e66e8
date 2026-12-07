@@ -4,3 +4,4 @@
 - Menu product cards use MenuProductImage for shared responsive thumbnail dimensions; weekly promotions keep their own full-width images to preserve the distinct featured-card layout.
 - Site product images may use a product-ID-specific CDN asset fallback in useProducts when no image is registered; a registered image always takes priority so admin photo changes remain effective.
 - Pure-black text that must stay readable in dark mode uses the `ink` token (text-ink) defined in index.css and tailwind.config.ts, never hardcoded black utilities.
+- Category tabs scroll only their horizontal container; category navigation aligns the selected section below the measured sticky menu after scrolling and layout animations settle, so tab centering cannot override page navigation.

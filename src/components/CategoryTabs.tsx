@@ -21,13 +21,19 @@ const CategoryTabs = ({ activeCategory, onCategoryChange, categories: propCatego
 
   useEffect(() => {
     const activeTab = tabRefs.current[activeCategory];
-    if (activeTab) {
-      activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    const container = containerRef.current;
+    if (activeTab && container) {
+      const tabRect = activeTab.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
+      container.scrollTo({
+        left: container.scrollLeft + tabRect.left - containerRect.left - (container.clientWidth - tabRect.width) / 2,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
     }
   }, [activeCategory, categories]);
 
   return (
-    <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border/50 shadow-sm">
+    <div data-menu-navigation className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border/50 shadow-sm">
       {children}
       <div
         ref={containerRef}
